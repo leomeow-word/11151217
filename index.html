@@ -1,6 +1,678 @@
-<<<<<<< HEAD
-hello word
-part2 
-=======
-hello word 
->>>>>>> 44e18b953c15d13f206cc03a2d0395124379d36f
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062f43">
+  <meta name="description" content="一起展開花蓮海洋生態館線上旅程，認識太平洋生物、海岸生態與友善海洋的小行動。">
+  <title>花蓮海洋生態館｜跟著潮汐去旅行</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #143747;
+      --muted: #647d88;
+      --ocean: #06364a;
+      --deep: #062b3d;
+      --teal: #0e7f83;
+      --aqua: #c9efeb;
+      --coral: #ff886c;
+      --sand: #fff8eb;
+      --paper: #f7fbfa;
+      --white: #fff;
+      --line: #dfebea;
+      --shadow: 0 22px 65px rgb(6 54 74 / 10%);
+      font-family: "Noto Sans TC", "PingFang TC", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #ffb64f; outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 23px; height: 2px; content: ""; background: currentColor; }
+    .section-heading { max-width: 650px; margin-bottom: 42px; }
+    .section-heading h2 { margin: 12px 0 13px; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.055em; line-height: 1.18; }
+    .section-heading p { max-width: 550px; margin: 0; color: var(--muted); line-height: 1.9; }
+
+    .site-header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; color: white; }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 255 255 / 18%); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: .95rem; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 40%); border-radius: 50%; color: #b7eee5; }
+    .brand-mark svg { width: 23px; }
+    .nav-links { display: flex; align-items: center; gap: 31px; font-size: .83rem; font-weight: 600; }
+    .nav-links a { color: rgb(255 255 255 / 82%); transition: color .2s; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { padding: 11px 18px; border: 1px solid rgb(255 255 255 / 47%); border-radius: 99px; color: white !important; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: white; font-size: 1.5rem; }
+
+    .hero { position: relative; min-height: 720px; display: flex; align-items: center; overflow: hidden; color: white; background: var(--deep); }
+    .hero::before { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgb(3 34 50 / 91%) 0%, rgb(3 44 61 / 72%) 45%, rgb(3 44 61 / 20%) 100%), linear-gradient(0deg, rgb(3 36 52 / 36%), transparent 50%), url("https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=2200&q=85") center 48% / cover; }
+    .hero::after { position: absolute; right: -7%; bottom: -180px; left: -7%; height: 260px; border-radius: 50% 50% 0 0 / 30% 30% 0 0; content: ""; background: var(--paper); }
+    .hero-content { position: relative; z-index: 1; width: min(1160px, calc(100% - 48px)); margin: 98px auto 116px; }
+    .hero-copy { max-width: 640px; }
+    .hero .eyebrow { color: #a4e7de; }
+    .hero h1 { margin: 23px 0 20px; font-size: clamp(3rem, 7vw, 5.65rem); font-weight: 800; letter-spacing: -.075em; line-height: 1.15; }
+    .hero h1 span { color: #9de2d7; }
+    .hero-copy > p { max-width: 505px; margin: 0; color: rgb(255 255 255 / 79%); font-size: 1.03rem; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+    .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 1px solid transparent; border-radius: 99px; font-size: .88rem; font-weight: 800; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: #a6e6db; color: #07394a; }
+    .button-ghost { border-color: rgb(255 255 255 / 38%); color: white; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 43px; color: rgb(255 255 255 / 72%); font-size: .77rem; }
+    .avatar-stack { display: flex; }
+    .avatar-stack span { width: 29px; height: 29px; display: grid; place-items: center; margin-left: -6px; border: 2px solid #174b5b; border-radius: 50%; background: #f5b69d; font-size: .75rem; }
+    .avatar-stack span:first-child { margin-left: 0; background: #f4d18c; }
+    .hero-card { position: absolute; right: max(24px, calc((100% - 1160px) / 2)); bottom: 177px; z-index: 1; width: 226px; padding: 19px; border: 1px solid rgb(255 255 255 / 23%); border-radius: 18px; background: rgb(5 42 57 / 70%); backdrop-filter: blur(12px); }
+    .hero-card-top { display: flex; align-items: center; justify-content: space-between; color: #b7eee5; font-size: .72rem; font-weight: 700; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #9fe2b5; box-shadow: 0 0 0 4px rgb(159 226 181 / 16%); }
+    .hero-card strong { display: block; margin-top: 12px; font-size: 1.13rem; }
+    .hero-card p { margin: 6px 0 0; color: rgb(255 255 255 / 68%); font-size: .76rem; line-height: 1.65; }
+
+    .intro-strip { position: relative; z-index: 1; margin-top: -6px; padding: 15px 0 55px; }
+    .intro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 20px 10px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); }
+    .intro-item { display: flex; align-items: center; gap: 14px; padding: 7px 23px; border-right: 1px solid var(--line); }
+    .intro-item:last-child { border: 0; }
+    .intro-icon { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 14px; background: #e8f7f3; font-size: 1.22rem; }
+    .intro-item strong { display: block; font-size: .88rem; }
+    .intro-item small { color: var(--muted); font-size: .72rem; }
+
+    .story { padding: 80px 0 105px; }
+    .story-layout { display: grid; grid-template-columns: .87fr 1.13fr; align-items: center; gap: 80px; }
+    .story-copy h2 { margin: 14px 0 18px; font-size: clamp(2rem, 4.1vw, 3.3rem); letter-spacing: -.06em; line-height: 1.2; }
+    .story-copy p { margin: 0; color: var(--muted); line-height: 1.95; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 23px; color: var(--teal); font-size: .87rem; font-weight: 800; }
+    .story-art { position: relative; min-height: 340px; overflow: hidden; border-radius: 26px; background: linear-gradient(145deg, #d6f1e8, #acd9d2 55%, #81b9bd); }
+    .story-art::before { position: absolute; right: -7%; bottom: -39%; width: 118%; height: 91%; border-radius: 50%; content: ""; background: #076078; transform: rotate(-8deg); }
+    .story-art::after { position: absolute; right: -9%; bottom: -53%; width: 125%; height: 92%; border-radius: 50%; content: ""; background: #05465e; transform: rotate(4deg); }
+    .sun { position: absolute; top: 34px; right: 48px; width: 88px; height: 88px; border-radius: 50%; background: #fff3c9; box-shadow: 0 0 65px rgb(255 243 201 / 55%); }
+    .story-art-label { position: absolute; z-index: 2; top: 28px; left: 28px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 60%); border-radius: 99px; background: rgb(255 255 255 / 32%); color: #175261; font-size: .7rem; font-weight: 800; }
+    .art-fish { position: absolute; z-index: 1; font-size: 4.4rem; filter: drop-shadow(0 8px 8px rgb(1 48 59 / 12%)); }
+    .fish-a { top: 109px; left: 20%; transform: rotate(-9deg); }
+    .fish-b { top: 171px; left: 49%; font-size: 3rem; transform: scaleX(-1) rotate(-5deg); }
+    .fish-c { top: 91px; left: 69%; font-size: 2.4rem; }
+    .coral-shape { position: absolute; z-index: 1; bottom: 14px; left: 10%; color: #f9a68c; font-size: 5rem; }
+    .story-stamp { position: absolute; right: 26px; bottom: 24px; z-index: 3; width: 120px; height: 120px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 45%); border-radius: 50%; background: rgb(255 255 255 / 12%); color: white; text-align: center; transform: rotate(9deg); }
+    .story-stamp b { font-size: 1.25rem; }
+    .story-stamp small { display: block; font-size: .66rem; }
+
+    .guide { padding: 102px 0; background: #eaf5f2; }
+    .guide .section-heading { margin-inline: auto; text-align: center; }
+    .guide .section-heading .eyebrow { justify-content: center; }
+    .guide .section-heading p { margin-inline: auto; }
+    .guide-shell { display: grid; grid-template-columns: 350px 1fr; overflow: hidden; border: 1px solid #d5e7e4; border-radius: 24px; background: white; box-shadow: 0 22px 65px rgb(6 54 74 / 8%); }
+    .guide-sidebar { padding: 28px 25px; background: #f8fbf8; }
+    .guide-sidebar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .guide-sidebar-head strong { font-size: .94rem; }
+    .stop-count { color: var(--muted); font-size: .72rem; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 24px; padding: 4px; border-radius: 12px; background: #e9f1ef; }
+    .mode-button { min-height: 37px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: .75rem; font-weight: 700; }
+    .mode-button[aria-pressed="true"] { background: white; color: var(--teal); box-shadow: 0 2px 8px rgb(7 58 71 / 8%); }
+    .stop-list { display: grid; gap: 7px; }
+    .stop-button { display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px 11px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); text-align: left; transition: background .2s, border .2s; }
+    .stop-button:hover { background: white; }
+    .stop-button[aria-current="step"] { border-color: #c8e8e1; background: #e9f7f3; }
+    .stop-number { width: 32px; height: 32px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: white; color: #66828a; font-size: .72rem; font-weight: 800; }
+    .stop-button[aria-current="step"] .stop-number { background: var(--teal); color: white; }
+    .stop-button strong { display: block; font-size: .81rem; }
+    .stop-button small { display: block; margin-top: 2px; color: var(--muted); font-size: .67rem; }
+    .guide-main { display: flex; flex-direction: column; min-width: 0; }
+    .guide-photo { position: relative; min-height: 232px; overflow: hidden; background: linear-gradient(90deg, rgb(4 46 61 / 45%), transparent), url("https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1300&q=85") center 53% / cover; }
+    .guide-photo::after { position: absolute; inset: 50% 0 0; content: ""; background: linear-gradient(0deg, rgb(4 39 52 / 68%), transparent); }
+    .photo-caption { position: absolute; bottom: 20px; left: 25px; z-index: 1; color: white; }
+    .photo-caption small { display: block; margin-bottom: 5px; color: #bcebe2; font-size: .69rem; font-weight: 700; letter-spacing: .1em; }
+    .photo-caption strong { font-size: 1.3rem; }
+    .guide-detail { flex: 1; padding: 28px 32px 27px; }
+    .guide-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { padding: 5px 10px; border-radius: 99px; background: #eff7f4; color: #3d7978; font-size: .68rem; font-weight: 700; }
+    .guide-detail h3 { margin: 0 0 10px; font-size: 1.45rem; letter-spacing: -.03em; }
+    .guide-detail > p { min-height: 55px; margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.85; }
+    .did-you-know { display: flex; gap: 11px; margin-top: 17px; padding: 13px 15px; border-radius: 12px; background: var(--sand); color: #685842; font-size: .76rem; line-height: 1.7; }
+    .did-you-know strong { flex: 0 0 auto; color: #b0763e; }
+    .guide-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    .guide-progress { display: flex; align-items: center; gap: 5px; }
+    .progress-dot { width: 18px; height: 5px; border: 0; border-radius: 8px; background: #dce8e5; }
+    .progress-dot.active { background: var(--teal); }
+    .control-buttons { display: flex; gap: 8px; }
+    .control-button { min-height: 39px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: white; color: var(--ink); font-size: .76rem; font-weight: 700; }
+    .control-button.next { border-color: var(--teal); background: var(--teal); color: white; }
+    .audio-button { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; padding: 8px 4px; border: 0; background: transparent; color: var(--teal); font-size: .76rem; font-weight: 700; }
+
+    .habitats { padding: 105px 0; }
+    .habitat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+    .habitat-card { position: relative; min-height: 328px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 25px; border-radius: 20px; color: white; background-color: #145a68; }
+    .habitat-card::before { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, rgb(4 37 50 / 90%) 0%, rgb(4 37 50 / 8%) 75%), var(--card-image) center / cover; transition: transform .5s; }
+    .habitat-card:hover::before { transform: scale(1.05); }
+    .habitat-content { position: relative; z-index: 1; }
+    .habitat-tag { display: inline-block; margin-bottom: 11px; padding: 5px 9px; border: 1px solid rgb(255 255 255 / 38%); border-radius: 99px; background: rgb(255 255 255 / 12%); font-size: .67rem; font-weight: 700; }
+    .habitat-content h3 { margin: 0 0 8px; font-size: 1.33rem; }
+    .habitat-content p { margin: 0; color: rgb(255 255 255 / 78%); font-size: .77rem; line-height: 1.8; }
+    .habitat-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 15px; color: #b4eee3; font-size: .74rem; font-weight: 800; }
+    .tide-card { --card-image: url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=850&q=80"); }
+    .reef-card { --card-image: url("https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=850&q=80"); }
+    .deep-card { --card-image: url("https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=850&q=80"); }
+    .habitat-note { display: flex; align-items: flex-start; gap: 13px; margin-top: 23px; padding: 17px 19px; border: 1px solid #e8e1ce; border-radius: 14px; background: #fffaf0; color: #766b55; font-size: .78rem; line-height: 1.8; }
+    .habitat-note strong { color: #947442; white-space: nowrap; }
+
+    .quiz-section { padding: 96px 0; color: white; background: #07384a; }
+    .quiz-layout { display: grid; grid-template-columns: .83fr 1.17fr; align-items: center; gap: 65px; }
+    .quiz-copy .eyebrow { color: #a8e8dc; }
+    .quiz-copy h2 { margin: 14px 0 15px; font-size: clamp(2rem, 4vw, 3.05rem); letter-spacing: -.06em; line-height: 1.2; }
+    .quiz-copy p { margin: 0; color: rgb(255 255 255 / 68%); line-height: 1.9; }
+    .quiz-score { display: inline-flex; align-items: center; gap: 8px; margin-top: 23px; padding: 8px 12px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 99px; color: #c1eee5; font-size: .75rem; font-weight: 700; }
+    .quiz-card { padding: 30px; border: 1px solid rgb(255 255 255 / 14%); border-radius: 20px; background: rgb(255 255 255 / 7%); }
+    .quiz-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #a9e5db; font-size: .72rem; font-weight: 700; }
+    .quiz-question { margin: 19px 0 18px; font-size: 1.13rem; line-height: 1.65; }
+    .answer-list { display: grid; gap: 9px; }
+    .answer-button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 48px; padding: 9px 13px; border: 1px solid rgb(255 255 255 / 17%); border-radius: 11px; background: rgb(255 255 255 / 5%); color: white; text-align: left; font-size: .8rem; transition: background .2s, border .2s; }
+    .answer-button:hover:not(:disabled) { border-color: rgb(166 230 219 / 75%); background: rgb(166 230 219 / 10%); }
+    .answer-letter { width: 24px; height: 24px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 7px; background: rgb(255 255 255 / 12%); color: #bfe9e1; font-size: .69rem; font-weight: 800; }
+    .answer-button.correct { border-color: #70d4a0; background: rgb(67 172 116 / 17%); }
+    .answer-button.incorrect { border-color: #ff9a82; background: rgb(244 117 88 / 13%); }
+    .quiz-feedback { min-height: 27px; margin: 13px 0 0; color: #c6eee3; font-size: .77rem; line-height: 1.7; }
+    .quiz-next { min-height: 39px; padding: 0 15px; border: 0; border-radius: 99px; background: #a6e6db; color: #07394a; font-size: .75rem; font-weight: 800; }
+
+    .visit { padding: 102px 0; background: var(--sand); }
+    .visit-layout { display: grid; grid-template-columns: 1fr .93fr; align-items: center; gap: 55px; }
+    .visit-copy h2 { margin: 13px 0 13px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; line-height: 1.2; }
+    .visit-copy > p { margin: 0; color: var(--muted); line-height: 1.9; }
+    .visit-list { display: grid; gap: 14px; margin-top: 26px; }
+    .visit-row { display: flex; align-items: flex-start; gap: 12px; color: var(--ink); font-size: .83rem; }
+    .visit-row span:first-child { width: 30px; height: 30px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 10px; background: white; }
+    .visit-row small { display: block; margin-top: 3px; color: var(--muted); font-size: .72rem; line-height: 1.6; }
+    .visit-panel { padding: 27px; border: 1px solid #eee4d0; border-radius: 20px; background: white; box-shadow: 0 16px 45px rgb(100 76 35 / 7%); }
+    .visit-panel h3 { margin: 0 0 16px; font-size: 1.06rem; }
+    .sample-row { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid #f0eee7; font-size: .79rem; }
+    .sample-row:last-of-type { border: 0; }
+    .sample-row span:last-child { color: var(--muted); }
+    .visit-disclaimer { margin: 17px 0 0; padding: 11px 13px; border-radius: 10px; background: #fff8eb; color: #826c43; font-size: .7rem; line-height: 1.7; }
+    .visit-panel .button { width: 100%; margin-top: 17px; }
+
+    .footer { padding: 35px 0; color: rgb(255 255 255 / 72%); background: #052d3d; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer .brand { color: white; }
+    .footer p { margin: 8px 0 0; font-size: .69rem; }
+    .footer-note { font-size: .72rem; text-align: right; }
+    .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 4; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--teal); color: white; box-shadow: 0 8px 25px rgb(6 54 74 / 22%); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-card { right: 24px; bottom: 145px; }
+      .intro-grid { grid-template-columns: repeat(2, 1fr); }
+      .intro-item:nth-child(2) { border-right: 0; }
+      .intro-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .story-layout { gap: 40px; }
+      .guide-shell { grid-template-columns: 290px 1fr; }
+      .guide-sidebar { padding-inline: 17px; }
+      .guide-detail { padding: 24px; }
+      .quiz-layout { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 34px, 520px); }
+      .nav { min-height: 70px; }
+      .brand { font-size: .84rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 70px; right: 17px; left: 17px; display: none; align-items: stretch; gap: 0; padding: 10px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 14px; background: #07384a; box-shadow: 0 15px 35px rgb(0 0 0 / 20%); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px; }
+      .nav-cta { text-align: center; }
+      .hero { min-height: 730px; align-items: flex-start; }
+      .hero::before { background-position: 58% center; }
+      .hero-content { width: min(100% - 36px, 520px); margin-top: 155px; }
+      .hero h1 { font-size: clamp(2.85rem, 12vw, 4.5rem); }
+      .hero-copy > p { max-width: 420px; font-size: .91rem; }
+      .hero-card { right: 18px; bottom: 87px; width: 192px; padding: 14px; }
+      .hero-card strong { font-size: 1rem; }
+      .hero-card p { font-size: .69rem; }
+      .hero-note { margin-top: 27px; font-size: .69rem; }
+      .intro-strip { padding-bottom: 30px; }
+      .intro-grid { padding: 12px 4px; }
+      .intro-item { gap: 9px; padding: 10px 8px; }
+      .intro-icon { width: 34px; height: 34px; border-radius: 11px; font-size: 1rem; }
+      .intro-item strong { font-size: .76rem; }
+      .intro-item small { font-size: .62rem; }
+      .story, .habitats { padding: 65px 0 75px; }
+      .story-layout { grid-template-columns: 1fr; gap: 28px; }
+      .story-art { min-height: 280px; }
+      .guide { padding: 72px 0; }
+      .section-heading { margin-bottom: 28px; }
+      .guide-shell { grid-template-columns: 1fr; }
+      .guide-sidebar { padding: 20px 16px 15px; }
+      .guide-sidebar-head { margin-bottom: 12px; }
+      .mode-switch { margin-bottom: 12px; }
+      .stop-list { display: flex; overflow-x: auto; gap: 7px; padding-bottom: 5px; scrollbar-width: thin; }
+      .stop-button { width: auto; min-width: max-content; padding: 8px; }
+      .stop-button small { display: none; }
+      .stop-number { width: 28px; height: 28px; }
+      .stop-button strong { font-size: .72rem; }
+      .guide-photo { min-height: 190px; }
+      .guide-detail { padding: 22px 18px; }
+      .guide-detail h3 { font-size: 1.25rem; }
+      .guide-detail > p { font-size: .81rem; }
+      .did-you-know { font-size: .71rem; }
+      .guide-controls { flex-wrap: wrap; }
+      .audio-button { order: 0; width: 100%; }
+      .guide-progress { order: 1; }
+      .control-buttons { order: 2; }
+      .habitat-grid { grid-template-columns: 1fr; gap: 13px; }
+      .habitat-card { min-height: 255px; }
+      .habitat-note { flex-direction: column; gap: 4px; font-size: .73rem; }
+      .quiz-section { padding: 70px 0; }
+      .quiz-layout { grid-template-columns: 1fr; gap: 26px; }
+      .quiz-card { padding: 22px 17px; }
+      .quiz-question { font-size: 1rem; }
+      .answer-button { font-size: .75rem; }
+      .visit { padding: 72px 0; }
+      .visit-layout { grid-template-columns: 1fr; gap: 27px; }
+      .visit-panel { padding: 22px 18px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-note { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="主要導覽">
+      <a class="brand" href="#home" aria-label="花蓮海洋生態館首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 9c2.25 0 2.25-2 4.5-2S9.75 9 12 9s2.25-2 4.5-2S18.75 9 21 9M3 15c2.25 0 2.25-2 4.5-2S9.75 15 12 15s2.25-2 4.5-2S18.75 15 21 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        花蓮海洋生態館
+      </a>
+      <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#story">海洋故事</a>
+        <a href="#guide">線上導覽</a>
+        <a href="#habitats">生態探索</a>
+        <a href="#visit">參觀小幫手</a>
+        <a class="nav-cta" href="#guide">開始探索　↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">HUALIEN · PACIFIC OCEAN</span>
+          <h1>跟著潮汐<br><span>去旅行。</span></h1>
+          <p>從潮間帶的微小鄰居，到深海裡的神祕身影。用一段輕鬆又好玩的旅程，和家人一起認識花蓮的海洋。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#guide">開始線上導覽 <span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="#story">先聽海的故事</a>
+          </div>
+          <div class="hero-note">
+            <span class="avatar-stack" aria-hidden="true"><span>🐚</span><span>🐟</span><span>🪸</span></span>
+            <span>大人小孩都能一起玩的海洋旅程</span>
+          </div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="線上導覽資訊">
+        <div class="hero-card-top"><span>你的海洋小旅行</span><span class="live-dot" aria-hidden="true"></span></div>
+        <strong>準備好出發了嗎？</strong>
+        <p>6 個探索停靠點・親子與深度路線自由切換</p>
+      </aside>
+    </section>
+
+    <section class="intro-strip" aria-label="導覽特色">
+      <div class="intro-grid wrap">
+        <div class="intro-item"><span class="intro-icon" aria-hidden="true">🧭</span><div><strong>跟著路線走</strong><small>一步一步輕鬆探索</small></div></div>
+        <div class="intro-item"><span class="intro-icon" aria-hidden="true">🔊</span><div><strong>聽故事學知識</strong><small>每一站都能朗讀</small></div></div>
+        <div class="intro-item"><span class="intro-icon" aria-hidden="true">🧒</span><div><strong>親子友善內容</strong><small>簡單說，也說得深</small></div></div>
+        <div class="intro-item"><span class="intro-icon" aria-hidden="true">🐠</span><div><strong>邊玩邊學習</strong><small>完成海洋小挑戰</small></div></div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-layout wrap">
+        <div class="story-copy">
+          <span class="eyebrow">A BLUE WORLD TOGETHER</span>
+          <h2>海洋不是很遠，<br>它就在我們身邊。</h2>
+          <p>花蓮面向廣闊的太平洋，海岸、潮間帶與海底世界藏著好多生命故事。這趟旅程，邀請你用眼睛觀察、用耳朵聆聽，也用一點點好奇心，重新認識海洋。</p>
+          <a class="text-link" href="#guide">一起展開旅程 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="story-art" role="img" aria-label="陽光灑進藍綠色海洋，魚兒在珊瑚旁游動">
+          <span class="story-art-label">UNDER THE SEA</span><span class="sun" aria-hidden="true"></span>
+          <span class="art-fish fish-a" aria-hidden="true">🐠</span><span class="art-fish fish-b" aria-hidden="true">🐟</span><span class="art-fish fish-c" aria-hidden="true">🐡</span>
+          <span class="coral-shape" aria-hidden="true">♧</span>
+          <span class="story-stamp"><span><b>一片海</b><small>好多生命的家</small></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="guide">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">YOUR OCEAN JOURNEY</span>
+          <h2>選一條喜歡的路線，<br>我們出發吧。</h2>
+          <p>點選左側站點，逐站打開海洋故事。想快速親子共遊，或想多聽一點生態知識，都有適合你的方式。</p>
+        </div>
+        <div class="guide-shell">
+          <aside class="guide-sidebar" aria-label="導覽路線與站點">
+            <div class="guide-sidebar-head"><strong>探索路線</strong><span class="stop-count" id="stop-count">第 1 / 6 站</span></div>
+            <div class="mode-switch" role="group" aria-label="選擇導覽模式">
+              <button class="mode-button" type="button" data-mode="family" aria-pressed="true">🧒 親子探險</button>
+              <button class="mode-button" type="button" data-mode="deep" aria-pressed="false">🔎 深度探索</button>
+            </div>
+            <div class="stop-list" id="stop-list"></div>
+          </aside>
+          <article class="guide-main" aria-live="polite">
+            <div class="guide-photo" id="guide-photo">
+              <div class="photo-caption"><small id="guide-kicker">STOP 01 · 初次見面</small><strong id="guide-photo-title">歡迎來到海洋</strong></div>
+            </div>
+            <div class="guide-detail">
+              <div class="guide-meta"><span class="pill" id="guide-habitat">海洋入口</span><span class="pill" id="guide-time">約 5 分鐘</span></div>
+              <h3 id="guide-title">聽，海在跟你打招呼</h3>
+              <p id="guide-description"></p>
+              <div class="did-you-know"><strong>海洋小知識</strong><span id="guide-fact"></span></div>
+              <div class="guide-controls">
+                <button class="audio-button" type="button" id="audio-button" aria-label="朗讀本站導覽">🔊 <span>聽導覽</span></button>
+                <div class="guide-progress" id="guide-progress" aria-label="選擇導覽站點"></div>
+                <div class="control-buttons">
+                  <button class="control-button" type="button" id="previous-stop">← 上一站</button>
+                  <button class="control-button next" type="button" id="next-stop">下一站 →</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="habitats" id="habitats">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">MEET THE NEIGHBORS</span>
+          <h2>每一種棲地，<br>都有自己的生活日記。</h2>
+          <p>環境不同，海洋居民的生活方式也不同。打開觀察力，一起看看牠們如何在自己的家裡生活。</p>
+        </div>
+        <div class="habitat-grid">
+          <article class="habitat-card tide-card">
+            <div class="habitat-content"><span class="habitat-tag">退潮後的小宇宙</span><h3>潮間帶探險</h3><p>潮水退去，岩石縫裡的螃蟹、螺貝和海藻，正忙著過自己的日常。</p><a class="habitat-link" href="#guide" data-open-stop="1">前往潮間帶 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="habitat-card reef-card">
+            <div class="habitat-content"><span class="habitat-tag">熱鬧的海底社區</span><h3>珊瑚礁世界</h3><p>繽紛珊瑚不只是美麗的風景，更是許多海洋生物遮蔽與覓食的家。</p><a class="habitat-link" href="#guide" data-open-stop="2">拜訪珊瑚礁 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="habitat-card deep-card">
+            <div class="habitat-content"><span class="habitat-tag">光線到不了的地方</span><h3>深海的祕密</h3><p>往更深、更暗的海裡走，看看深海居民如何適應不一樣的生活環境。</p><a class="habitat-link" href="#guide" data-open-stop="4">潛進深海 <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+        <div class="habitat-note"><strong>友善觀察小提醒</strong><span>欣賞海洋生物時，記得不敲擊、不追逐、不帶走自然物。保持適當距離，讓牠們安心生活，也讓下一位旅人能繼續發現驚喜。</span></div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-layout wrap">
+        <div class="quiz-copy">
+          <span class="eyebrow">OCEAN MINI QUIZ</span>
+          <h2>海洋小偵探，<br>換你出任務！</h2>
+          <p>每答對一題，就更靠近海洋一點點。邀請全家一起猜猜看，完成三道小挑戰。</p>
+          <span class="quiz-score">⭐ 已答對 <span id="score">0</span> 題</span>
+        </div>
+        <div class="quiz-card" aria-live="polite">
+          <div class="quiz-topline"><span id="quiz-counter">CHALLENGE 01 / 03</span><span>🌊 海洋小挑戰</span></div>
+          <h3 class="quiz-question" id="quiz-question"></h3>
+          <div class="answer-list" id="answer-list"></div>
+          <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+          <button class="quiz-next" id="quiz-next" type="button" hidden>下一題 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="visit-layout wrap">
+        <div class="visit-copy">
+          <span class="eyebrow">PLAN YOUR DAY</span>
+          <h2>把好奇心裝進背包，<br>準備出發吧。</h2>
+          <p>先從線上導覽認識海洋，再把喜歡的問題帶到現場。出發前請確認場館最新資訊，安排一趟舒服的花蓮小旅行。</p>
+          <div class="visit-list">
+            <div class="visit-row"><span aria-hidden="true">🧭</span><div><strong>安排自己的節奏</strong><small>以下為網站示範行程，實際停留時間依參觀狀況調整。</small></div></div>
+            <div class="visit-row"><span aria-hidden="true">👨‍👩‍👧</span><div><strong>帶著孩子一起觀察</strong><small>找找看：今天你注意到幾種不同的海洋生命？</small></div></div>
+            <div class="visit-row"><span aria-hidden="true">♻️</span><div><strong>做一個海洋友善旅人</strong><small>減少一次性用品，讓旅程留下回憶、不留下垃圾。</small></div></div>
+          </div>
+        </div>
+        <aside class="visit-panel">
+          <h3>一段輕鬆的海洋小旅行</h3>
+          <div class="sample-row"><strong>暖身｜先聽海的故事</strong><span>約 10 分鐘</span></div>
+          <div class="sample-row"><strong>探索｜跟著導覽走一圈</strong><span>約 45 分鐘</span></div>
+          <div class="sample-row"><strong>發現｜棲地觀察與小挑戰</strong><span>約 25 分鐘</span></div>
+          <p class="visit-disclaimer">此為線上體驗的建議安排，不代表場館實際展區、開放時間或服務資訊。參觀前請向場館確認最新公告。</p>
+          <a class="button button-primary" href="#guide">回到線上導覽 <span aria-hidden="true">↑</span></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">≈</span>花蓮海洋生態館</a><p>把對海的好奇，變成守護海洋的起點。</p></div>
+      <div class="footer-note">一段為大人小孩設計的海洋探索旅程<br>Made for curious ocean explorers.</div>
+    </div>
+  </footer>
+  <button class="back-top" id="back-top" type="button" aria-label="回到頁面頂端">↑</button>
+
+  <script>
+    const stops = [
+      {
+        title: "海洋入口", shortTitle: "初次見面", habitat: "海洋入口", time: "約 5 分鐘",
+        photoTitle: "歡迎來到海洋", image: "https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1300&q=85",
+        family: "準備好了嗎？把自己想像成一滴小小海水，跟著潮汐出發。海洋是好多生命共同的家，今天我們要用眼睛和好奇心，一起來拜訪牠們。",
+        deep: "海洋覆蓋地球大部分表面，從海岸淺灘到遼闊外海，構成彼此連結的生態系。這段旅程將由海岸棲地開始，逐步認識生物與環境之間的關係。",
+        fact: "海洋中的水會不斷循環，雲、雨、河流和大海都是水循環的一部分。", kicker: "STOP 01 · 初次見面"
+      },
+      {
+        title: "潮間帶", shortTitle: "潮水的禮物", habitat: "海岸棲地", time: "約 8 分鐘",
+        photoTitle: "潮水退去的時候", image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1300&q=85",
+        family: "潮水退下去，海邊的岩石縫就像打開一間間小房子。螺貝、海藻和小螃蟹住在這裡，牠們得適應海水來來去去的生活。",
+        deep: "潮間帶是海洋與陸地交會的區域，生物必須適應浸水、曝曬、溫度與鹽度變化。岩縫與潮池提供庇護，也形成微型棲地。",
+        fact: "退潮時不要把生物帶離潮池；牠們需要原本的海水與環境才能好好生活。", kicker: "STOP 02 · 潮汐之間"
+      },
+      {
+        title: "珊瑚礁", shortTitle: "海底社區", habitat: "淺海棲地", time: "約 10 分鐘",
+        photoTitle: "珊瑚不是石頭喔", image: "https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1300&q=85",
+        family: "珊瑚礁看起來像彩色花園，其實珊瑚是由許多小小的珊瑚蟲組成。這座海底社區裡，魚兒能找食物，也能躲起來休息。",
+        deep: "珊瑚蟲是刺絲胞動物，許多造礁珊瑚與共生藻類合作取得能量。珊瑚礁提供多樣棲地與資源，對海洋生物多樣性有重要意義。",
+        fact: "珊瑚是動物，不是植物；牠們也會捕捉水中的微小食物。", kicker: "STOP 03 · 熱鬧社區"
+      },
+      {
+        title: "海洋居民", shortTitle: "鄰居來報到", habitat: "海洋生物", time: "約 8 分鐘",
+        photoTitle: "大家各有生存妙招", image: "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=1300&q=85",
+        family: "有些魚游得快，有些會躲進縫隙，也有生物會用顏色保護自己。每一種海洋居民，都有適合自己的生活小妙招。",
+        deep: "魚類、無脊椎動物與藻類透過不同形態與行為適應環境。體色、身形、活動時間與覓食策略，都可能與棲地條件相關。",
+        fact: "動物的花紋和顏色，有時能幫助牠們躲藏或提醒其他生物保持距離。", kicker: "STOP 04 · 鄰居來報到"
+      },
+      {
+        title: "深海祕境", shortTitle: "越深越神祕", habitat: "深海世界", time: "約 8 分鐘",
+        photoTitle: "光線抵達不了的地方", image: "https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1300&q=85",
+        family: "越往海底深處走，陽光就越少。深海居民住在黑暗裡，牠們有各種特別的模樣，讓科學家和小小探險家都好想多認識一點。",
+        deep: "深海環境通常低溫、高壓且缺乏陽光，生物以不同方式適應有限資源。有些物種能發出光，稱為生物發光。",
+        fact: "不是所有深海生物都會發光，但生物發光能用來溝通、吸引獵物或躲避掠食者。", kicker: "STOP 05 · 黑暗中的光"
+      },
+      {
+        title: "守護海洋", shortTitle: "帶著行動回家", habitat: "友善行動", time: "約 6 分鐘",
+        photoTitle: "小小選擇，也有力量", image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1300&q=85",
+        family: "海洋需要我們一起照顧。少用一個塑膠袋、把垃圾帶走、欣賞動物時不打擾牠們，都是小小探險家做得到的好事。",
+        deep: "海洋保育不只有大型行動，也包含日常選擇：減少一次性用品、妥善處理廢棄物、支持負責任的海岸活動與棲地保護。",
+        fact: "今天就選一個你做得到的海洋友善行動，回家後也和家人分享吧。", kicker: "STOP 06 · 把守護帶回家"
+      }
+    ];
+
+    const stopList = document.querySelector("#stop-list");
+    const progress = document.querySelector("#guide-progress");
+    const modeButtons = [...document.querySelectorAll(".mode-button")];
+    let activeStop = 0;
+    let mode = "family";
+
+    function renderStops() {
+      stopList.replaceChildren();
+      progress.replaceChildren();
+      stops.forEach((stop, index) => {
+        const button = document.createElement("button");
+        button.className = "stop-button";
+        button.type = "button";
+        button.setAttribute("aria-current", index === activeStop ? "step" : "false");
+        button.innerHTML = `<span class="stop-number">${String(index + 1).padStart(2, "0")}</span><span><strong>${stop.title}</strong><small>${stop.shortTitle}</small></span>`;
+        button.addEventListener("click", () => selectStop(index));
+        stopList.append(button);
+
+        const dot = document.createElement("button");
+        dot.className = `progress-dot${index === activeStop ? " active" : ""}`;
+        dot.type = "button";
+        dot.setAttribute("aria-label", `前往第 ${index + 1} 站：${stop.title}`);
+        dot.addEventListener("click", () => selectStop(index));
+        progress.append(dot);
+      });
+    }
+
+    function selectStop(index) {
+      activeStop = (index + stops.length) % stops.length;
+      const stop = stops[activeStop];
+      document.querySelector("#stop-count").textContent = `第 ${activeStop + 1} / ${stops.length} 站`;
+      document.querySelector("#guide-kicker").textContent = stop.kicker;
+      document.querySelector("#guide-photo-title").textContent = stop.photoTitle;
+      document.querySelector("#guide-photo").style.backgroundImage = `linear-gradient(90deg, rgb(4 46 61 / 45%), transparent), linear-gradient(0deg, rgb(4 39 52 / 45%), transparent 55%), url("${stop.image}")`;
+      document.querySelector("#guide-habitat").textContent = stop.habitat;
+      document.querySelector("#guide-time").textContent = stop.time;
+      document.querySelector("#guide-title").textContent = stop.title === "海洋入口" ? "聽，海在跟你打招呼" : `一起認識${stop.title}`;
+      document.querySelector("#guide-description").textContent = stop[mode];
+      document.querySelector("#guide-fact").textContent = stop.fact;
+      document.querySelector("#previous-stop").disabled = activeStop === 0;
+      document.querySelector("#previous-stop").style.opacity = activeStop === 0 ? ".5" : "1";
+      document.querySelector("#next-stop").textContent = activeStop === stops.length - 1 ? "再走一次 ↻" : "下一站 →";
+      document.querySelector("#audio-button span").textContent = "聽導覽";
+      renderStops();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    modeButtons.forEach(button => button.addEventListener("click", () => {
+      mode = button.dataset.mode;
+      modeButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      selectStop(activeStop);
+    }));
+    document.querySelector("#previous-stop").addEventListener("click", () => selectStop(activeStop - 1));
+    document.querySelector("#next-stop").addEventListener("click", () => selectStop(activeStop + 1));
+    document.querySelector("#audio-button").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        document.querySelector("#audio-button span").textContent = "此瀏覽器不支援語音朗讀";
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        document.querySelector("#audio-button span").textContent = "聽導覽";
+        return;
+      }
+      const text = `${stops[activeStop].title}。${stops[activeStop][mode]}海洋小知識：${stops[activeStop].fact}`;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "zh-TW";
+      utterance.rate = 0.92;
+      utterance.onend = () => { document.querySelector("#audio-button span").textContent = "聽導覽"; };
+      utterance.onerror = () => { document.querySelector("#audio-button span").textContent = "聽導覽"; };
+      document.querySelector("#audio-button span").textContent = "停止朗讀";
+      window.speechSynthesis.speak(utterance);
+    });
+
+    document.querySelectorAll("[data-open-stop]").forEach(link => link.addEventListener("click", () => {
+      const stopIndex = Number(link.dataset.openStop);
+      selectStop(stopIndex);
+    }));
+
+    const questions = [
+      { question: "珊瑚是什麼呢？", answers: ["一種海底植物", "由珊瑚蟲組成的動物", "一種彩色石頭"], correct: 1, explain: "答對了！珊瑚是動物，許多珊瑚蟲一起生活，組成我們看到的珊瑚群體。" },
+      { question: "潮間帶的生物最需要適應什麼變化？", answers: ["潮水漲退與環境變化", "每天下雪", "一直待在同一個水深"], correct: 0, explain: "沒錯！潮間帶會隨潮汐浸水或露出水面，生物需要適應這些變化。" },
+      { question: "欣賞海洋生物時，哪個做法最友善？", answers: ["敲敲玻璃請牠游過來", "把漂亮的生物帶回家", "保持距離、不打擾牠們"], correct: 2, explain: "太棒了！不打擾、不帶走，讓海洋居民安心生活，就是很棒的守護行動。" }
+    ];
+    let questionIndex = 0;
+    let score = 0;
+    let answered = false;
+    const answerList = document.querySelector("#answer-list");
+    const quizNext = document.querySelector("#quiz-next");
+
+    function renderQuestion() {
+      const item = questions[questionIndex];
+      answered = false;
+      document.querySelector("#quiz-counter").textContent = `CHALLENGE ${String(questionIndex + 1).padStart(2, "0")} / ${String(questions.length).padStart(2, "0")}`;
+      document.querySelector("#quiz-question").textContent = item.question;
+      document.querySelector("#quiz-feedback").textContent = "";
+      quizNext.hidden = true;
+      quizNext.textContent = questionIndex === questions.length - 1 ? "再玩一次 ↻" : "下一題 →";
+      answerList.replaceChildren();
+      item.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer-button";
+        button.type = "button";
+        button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span>${answer}</span>`;
+        button.addEventListener("click", () => chooseAnswer(index));
+        answerList.append(button);
+      });
+    }
+
+    function chooseAnswer(index) {
+      if (answered) return;
+      answered = true;
+      const item = questions[questionIndex];
+      const buttons = [...answerList.querySelectorAll(".answer-button")];
+      buttons.forEach((button, buttonIndex) => {
+        button.disabled = true;
+        if (buttonIndex === item.correct) button.classList.add("correct");
+      });
+      if (index === item.correct) {
+        score++;
+        document.querySelector("#score").textContent = score;
+      } else {
+        buttons[index].classList.add("incorrect");
+      }
+      document.querySelector("#quiz-feedback").textContent = item.explain;
+      quizNext.hidden = false;
+    }
+
+    quizNext.addEventListener("click", () => {
+      if (questionIndex === questions.length - 1) {
+        questionIndex = 0;
+        score = 0;
+        document.querySelector("#score").textContent = score;
+      } else {
+        questionIndex++;
+      }
+      renderQuestion();
+    });
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "關閉導覽選單" : "開啟導覽選單");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "開啟導覽選單");
+        menuToggle.textContent = "☰";
+      }
+    });
+    const backTop = document.querySelector("#back-top");
+    window.addEventListener("scroll", () => backTop.classList.toggle("visible", window.scrollY > 500), { passive: true });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    renderStops();
+    selectStop(0);
+    renderQuestion();
+  </script>
+</body>
+</html>
